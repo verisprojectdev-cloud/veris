@@ -148,11 +148,15 @@ CMakeFiles/veris.dir/src/main.cpp.o: /home/veris/veris/src/main.cpp \
  /usr/include/c++/13/bits/locale_facets.tcc \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
- /usr/include/c++/13/bits/istream.tcc /usr/include/c++/13/cstring \
- /usr/include/string.h /usr/include/strings.h \
- /home/veris/veris/src/crypto/hash.h /usr/include/c++/13/array \
- /usr/include/c++/13/compare /usr/include/c++/13/cstdint \
+ /usr/include/c++/13/bits/istream.tcc /home/veris/veris/src/crypto/hash.h \
+ /usr/include/c++/13/array /usr/include/c++/13/compare \
+ /usr/include/c++/13/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /home/veris/veris/src/core/block.h /home/veris/veris/src/core/miner.h
+ /home/veris/veris/src/core/blockchain.h \
+ /home/veris/veris/src/core/block.h /home/veris/veris/src/core/miner.h \
+ /usr/include/c++/13/vector /usr/include/c++/13/bits/stl_uninitialized.h \
+ /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/stl_bvector.h \
+ /usr/include/c++/13/bits/vector.tcc

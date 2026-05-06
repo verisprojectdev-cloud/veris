@@ -1,46 +1,41 @@
 // Veris Network (VRS)
-// main.cpp — Phase 3 Step 3: Mine Block Zero
+// main.cpp — Phase 3 Step 4: Build the chain
 
 #include <iostream>
-#include <cstring>
 #include "crypto/hash.h"
-#include "core/block.h"
-#include "core/miner.h"
+#include "core/blockchain.h"
 
 int main() {
 
-    // ── Genesis message hash ──────────────────────────────
-    const char* msg =
-        "Finance should be transparent, not mysterious.";
+    std::cout << "==========================================\n";
+    std::cout << "  VERIS NETWORK (VRS) — Local Blockchain \n";
+    std::cout << "==========================================\n";
 
-    Hash256 genesis_msg_hash = sha256d(
-        reinterpret_cast<const uint8_t*>(msg), 46
-    );
+    // Build the chain — genesis block mines automatically
+    Blockchain chain;
 
-    std::cout << "===========================================\n";
-    std::cout << "  VERIS NETWORK (VRS) — Block Zero Miner  \n";
-    std::cout << "===========================================\n\n";
-    std::cout << "Genesis Msg Hash:\n"
-              << toHex(genesis_msg_hash) << "\n\n";
+    // Mine Block 1
+    chain.addBlock("Veris Block 1 — Nigerian financial freedom");
 
-    // ── Build Block Zero header ───────────────────────────
-    BlockHeader genesis;
-    genesis.version   = 1;
-    memset(genesis.prev_hash,    0x00, 32); // no parent
-    memcpy(genesis.merkle_root,
-           genesis_msg_hash.data(), 32);
-    genesis.timestamp = 1746403200; // 5 May 2026
-    genesis.bits      = 0x1e0ffff0; // genesis difficulty
-    genesis.nonce     = 0;
+    // Mine Block 2
+    chain.addBlock("Veris Block 2 — Code is law, not the user");
 
-    // ── Print the unconfirmed header ──────────────────────
-    printBlockHeader(genesis);
+    // Print the full chain
+    chain.printChain();
 
-    // ── Mine it ──────────────────────────────────────────
-    mineBlock(genesis);
+    // Validate every block and every link
+    std::cout << "Running chain validation...\n\n";
+    bool valid = chain.isValid();
 
-    std::cout << "Veris genesis block is mined.\n";
-    std::cout << "The chain has begun.\n\n";
+    if (valid) {
+        std::cout << "✓ CHAIN VALID — " << chain.height()
+                  << " blocks — all links confirmed\n\n";
+    } else {
+        std::cout << "✗ CHAIN INVALID — tampering detected\n\n";
+    }
+
+    std::cout << "Veris local prototype is operational.\n";
+    std::cout << "Phase 3 complete.\n\n";
 
     return 0;
 }
