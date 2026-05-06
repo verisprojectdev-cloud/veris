@@ -33,6 +33,10 @@ public:
     size_t  height()      const { return blocks_.size(); }
     int64_t totalSupply() const { return utxos_.totalSupply(); }
 
+    // Adversarial testing — exposes block internals for attack simulation
+    MinedBlock& blockAt(size_t i) { return blocks_.at(i); }
+    
+
 private:
     std::vector<MinedBlock> blocks_;
     UTXOSet                 utxos_;
