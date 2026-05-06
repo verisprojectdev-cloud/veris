@@ -12,6 +12,8 @@ add_executable(veris
     src/core/block.cpp
     src/core/miner.cpp
     src/core/blockchain.cpp
+    src/core/transaction.cpp
+    src/core/utxo.cpp
 )
 
 target_link_libraries(veris OpenSSL::Crypto)

@@ -201,6 +201,54 @@ src/core/miner.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/miner.cpp.s
 .PHONY : src/core/miner.cpp.s
 
+src/core/transaction.o: src/core/transaction.cpp.o
+.PHONY : src/core/transaction.o
+
+# target to build an object file
+src/core/transaction.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/transaction.cpp.o
+.PHONY : src/core/transaction.cpp.o
+
+src/core/transaction.i: src/core/transaction.cpp.i
+.PHONY : src/core/transaction.i
+
+# target to preprocess a source file
+src/core/transaction.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/transaction.cpp.i
+.PHONY : src/core/transaction.cpp.i
+
+src/core/transaction.s: src/core/transaction.cpp.s
+.PHONY : src/core/transaction.s
+
+# target to generate assembly for a file
+src/core/transaction.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/transaction.cpp.s
+.PHONY : src/core/transaction.cpp.s
+
+src/core/utxo.o: src/core/utxo.cpp.o
+.PHONY : src/core/utxo.o
+
+# target to build an object file
+src/core/utxo.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/utxo.cpp.o
+.PHONY : src/core/utxo.cpp.o
+
+src/core/utxo.i: src/core/utxo.cpp.i
+.PHONY : src/core/utxo.i
+
+# target to preprocess a source file
+src/core/utxo.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/utxo.cpp.i
+.PHONY : src/core/utxo.cpp.i
+
+src/core/utxo.s: src/core/utxo.cpp.s
+.PHONY : src/core/utxo.s
+
+# target to generate assembly for a file
+src/core/utxo.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/utxo.cpp.s
+.PHONY : src/core/utxo.cpp.s
+
 src/crypto/hash.o: src/crypto/hash.cpp.o
 .PHONY : src/crypto/hash.o
 
@@ -267,6 +315,12 @@ help:
 	@echo "... src/core/miner.o"
 	@echo "... src/core/miner.i"
 	@echo "... src/core/miner.s"
+	@echo "... src/core/transaction.o"
+	@echo "... src/core/transaction.i"
+	@echo "... src/core/transaction.s"
+	@echo "... src/core/utxo.o"
+	@echo "... src/core/utxo.i"
+	@echo "... src/core/utxo.s"
 	@echo "... src/crypto/hash.o"
 	@echo "... src/crypto/hash.i"
 	@echo "... src/crypto/hash.s"

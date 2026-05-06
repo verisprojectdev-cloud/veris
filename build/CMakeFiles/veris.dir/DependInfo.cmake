@@ -11,6 +11,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/veris/veris/src/core/block.cpp" "CMakeFiles/veris.dir/src/core/block.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/block.cpp.o.d"
   "/home/veris/veris/src/core/blockchain.cpp" "CMakeFiles/veris.dir/src/core/blockchain.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/blockchain.cpp.o.d"
   "/home/veris/veris/src/core/miner.cpp" "CMakeFiles/veris.dir/src/core/miner.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/miner.cpp.o.d"
+  "/home/veris/veris/src/core/transaction.cpp" "CMakeFiles/veris.dir/src/core/transaction.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/transaction.cpp.o.d"
+  "/home/veris/veris/src/core/utxo.cpp" "CMakeFiles/veris.dir/src/core/utxo.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/utxo.cpp.o.d"
   "/home/veris/veris/src/crypto/hash.cpp" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o" "gcc" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
   "/home/veris/veris/src/main.cpp" "CMakeFiles/veris.dir/src/main.cpp.o" "gcc" "CMakeFiles/veris.dir/src/main.cpp.o.d"
   )
