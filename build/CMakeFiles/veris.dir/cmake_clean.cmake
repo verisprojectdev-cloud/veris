@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/veris.dir/src/core/block.cpp.o"
   "CMakeFiles/veris.dir/src/core/block.cpp.o.d"
+  "CMakeFiles/veris.dir/src/core/miner.cpp.o"
+  "CMakeFiles/veris.dir/src/core/miner.cpp.o.d"
   "CMakeFiles/veris.dir/src/crypto/hash.cpp.o"
   "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
   "CMakeFiles/veris.dir/src/main.cpp.o"

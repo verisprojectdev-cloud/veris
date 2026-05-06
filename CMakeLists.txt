@@ -10,6 +10,7 @@ add_executable(veris
     src/main.cpp
     src/crypto/hash.cpp
     src/core/block.cpp
+    src/core/miner.cpp
 )
 
 target_link_libraries(veris OpenSSL::Crypto)

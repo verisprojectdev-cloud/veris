@@ -1,16 +1,15 @@
 // Veris Network (VRS)
-// main.cpp — Genesis Block Construction
-// Phase 3 Step 2: The first real Veris block header
+// main.cpp — Phase 3 Step 3: Mine Block Zero
 
 #include <iostream>
 #include <cstring>
-#include <ctime>
 #include "crypto/hash.h"
 #include "core/block.h"
+#include "core/miner.h"
 
 int main() {
 
-    // ── Step 1: Compute the genesis message hash ──────────────
+    // ── Genesis message hash ──────────────────────────────
     const char* msg =
         "Finance should be transparent, not mysterious.";
 
@@ -18,45 +17,30 @@ int main() {
         reinterpret_cast<const uint8_t*>(msg), 46
     );
 
-    std::cout << "Genesis Message Hash:\n"
-              << toHex(genesis_msg_hash) << "\n";
+    std::cout << "===========================================\n";
+    std::cout << "  VERIS NETWORK (VRS) — Block Zero Miner  \n";
+    std::cout << "===========================================\n\n";
+    std::cout << "Genesis Msg Hash:\n"
+              << toHex(genesis_msg_hash) << "\n\n";
 
-    // ── Step 2: Build Block Zero ──────────────────────────────
+    // ── Build Block Zero header ───────────────────────────
     BlockHeader genesis;
-
-    // Version 1 — protocol rules v1
-    genesis.version = 1;
-
-    // prev_hash = all zeros (no parent — this IS the parent)
-    memset(genesis.prev_hash, 0x00, 32);
-
-    // merkle_root = genesis message hash
-    // (Block Zero has one transaction: the coinbase)
+    genesis.version   = 1;
+    memset(genesis.prev_hash,    0x00, 32); // no parent
     memcpy(genesis.merkle_root,
            genesis_msg_hash.data(), 32);
+    genesis.timestamp = 1746403200; // 5 May 2026
+    genesis.bits      = 0x1e0ffff0; // genesis difficulty
+    genesis.nonce     = 0;
 
-    // Timestamp: 5 May 2026 — the day Veris was born
-    genesis.timestamp = 1746403200;
-
-    // Bits: genesis difficulty target (very easy for first block)
-    // 0x1e0ffff0 = standard easy difficulty used by many chains at launch
-    genesis.bits = 0x1e0ffff0;
-
-    // Nonce starts at 0 — miner will increment this
-    genesis.nonce = 0;
-
-    // ── Step 3: Print the genesis block header ────────────────
+    // ── Print the unconfirmed header ──────────────────────
     printBlockHeader(genesis);
 
-    // ── Step 4: Show static_assert passed ────────────────────
-    std::cout << "Protocol check: BlockHeader = "
-              << sizeof(BlockHeader) << " bytes ";
-    std::cout << "(must be 80) ";
-    std::cout << (sizeof(BlockHeader) == 80 ? "✓ PASS" : "✗ FAIL");
-    std::cout << "\n\n";
+    // ── Mine it ──────────────────────────────────────────
+    mineBlock(genesis);
 
-    std::cout << "Block Zero is constructed.\n";
-    std::cout << "Veris is alive.\n\n";
+    std::cout << "Veris genesis block is mined.\n";
+    std::cout << "The chain has begun.\n\n";
 
     return 0;
 }

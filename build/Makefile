@@ -153,6 +153,30 @@ src/core/block.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/block.cpp.s
 .PHONY : src/core/block.cpp.s
 
+src/core/miner.o: src/core/miner.cpp.o
+.PHONY : src/core/miner.o
+
+# target to build an object file
+src/core/miner.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/miner.cpp.o
+.PHONY : src/core/miner.cpp.o
+
+src/core/miner.i: src/core/miner.cpp.i
+.PHONY : src/core/miner.i
+
+# target to preprocess a source file
+src/core/miner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/miner.cpp.i
+.PHONY : src/core/miner.cpp.i
+
+src/core/miner.s: src/core/miner.cpp.s
+.PHONY : src/core/miner.s
+
+# target to generate assembly for a file
+src/core/miner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/core/miner.cpp.s
+.PHONY : src/core/miner.cpp.s
+
 src/crypto/hash.o: src/crypto/hash.cpp.o
 .PHONY : src/crypto/hash.o
 
@@ -213,6 +237,9 @@ help:
 	@echo "... src/core/block.o"
 	@echo "... src/core/block.i"
 	@echo "... src/core/block.s"
+	@echo "... src/core/miner.o"
+	@echo "... src/core/miner.i"
+	@echo "... src/core/miner.s"
 	@echo "... src/crypto/hash.o"
 	@echo "... src/crypto/hash.i"
 	@echo "... src/crypto/hash.s"
