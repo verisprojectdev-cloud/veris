@@ -1,0 +1,3 @@
+/home/veris/veris/build/CMakeFiles/veris.dir
+/home/veris/veris/build/CMakeFiles/edit_cache.dir
+/home/veris/veris/build/CMakeFiles/rebuild_cache.dir

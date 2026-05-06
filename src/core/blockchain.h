@@ -1,40 +1,42 @@
 // Veris Network (VRS)
-// blockchain.h — The chain that links every block
+// blockchain.h — Chain + UTXO integrated node
 
 #pragma once
 #include "block.h"
 #include "miner.h"
+#include "transaction.h"
+#include "utxo.h"
 #include <vector>
 #include <string>
 
-// A fully mined block with its confirmed hash and height
 struct MinedBlock {
     uint32_t    height;
     BlockHeader header;
     Hash256     hash;
+    Transaction coinbase;   // real coinbase transaction
 };
 
 class Blockchain {
 public:
-    // Constructor mines the genesis block automatically
-    Blockchain();
+    // Genesis block mines automatically
+    explicit Blockchain(const std::string& miner_address);
 
-    // Mine a new block and append it to the chain
-    void addBlock(const std::string& block_data);
+    // Mine next block with coinbase reward to miner_address
+    void addBlock(const std::string& miner_address);
 
-    // Walk every block and verify chain linkage
+    // Validate chain linkage + PoW + UTXO supply
     bool isValid() const;
 
-    // Print a summary of every block in the chain
+    // Print full chain with UTXO state
     void printChain() const;
 
-    // How many blocks exist
-    size_t height() const { return blocks_.size(); }
+    size_t  height()      const { return blocks_.size(); }
+    int64_t totalSupply() const { return utxos_.totalSupply(); }
 
 private:
     std::vector<MinedBlock> blocks_;
+    UTXOSet                 utxos_;
 
-    // Build and mine the next block on top of current tip
-    MinedBlock buildNext(const std::string& data,
+    MinedBlock buildNext(const std::string& miner_addr,
                          uint32_t timestamp);
 };
