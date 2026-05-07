@@ -297,6 +297,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/network/client.o: src/network/client.cpp.o
+.PHONY : src/network/client.o
+
+# target to build an object file
+src/network/client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/client.cpp.o
+.PHONY : src/network/client.cpp.o
+
+src/network/client.i: src/network/client.cpp.i
+.PHONY : src/network/client.i
+
+# target to preprocess a source file
+src/network/client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/client.cpp.i
+.PHONY : src/network/client.cpp.i
+
+src/network/client.s: src/network/client.cpp.s
+.PHONY : src/network/client.s
+
+# target to generate assembly for a file
+src/network/client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/client.cpp.s
+.PHONY : src/network/client.cpp.s
+
+src/network/node.o: src/network/node.cpp.o
+.PHONY : src/network/node.o
+
+# target to build an object file
+src/network/node.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/node.cpp.o
+.PHONY : src/network/node.cpp.o
+
+src/network/node.i: src/network/node.cpp.i
+.PHONY : src/network/node.i
+
+# target to preprocess a source file
+src/network/node.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/node.cpp.i
+.PHONY : src/network/node.cpp.i
+
+src/network/node.s: src/network/node.cpp.s
+.PHONY : src/network/node.s
+
+# target to generate assembly for a file
+src/network/node.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/node.cpp.s
+.PHONY : src/network/node.cpp.s
+
 src/network/peer.o: src/network/peer.cpp.o
 .PHONY : src/network/peer.o
 
@@ -375,6 +423,12 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/network/client.o"
+	@echo "... src/network/client.i"
+	@echo "... src/network/client.s"
+	@echo "... src/network/node.o"
+	@echo "... src/network/node.i"
+	@echo "... src/network/node.s"
 	@echo "... src/network/peer.o"
 	@echo "... src/network/peer.i"
 	@echo "... src/network/peer.s"
