@@ -11,12 +11,9 @@ namespace net {
 
 using boost::asio::ip::tcp;
 
-// Server's only job: accept TCP connections, hand each socket
-// to Node as a Peer. All message logic lives in Node.
 class Server {
 public:
     static constexpr uint16_t DEFAULT_PORT = 8344;
-
     using OnNewPeer = std::function<void(std::shared_ptr<Peer>)>;
 
     Server(boost::asio::io_context& io, uint16_t port = DEFAULT_PORT);

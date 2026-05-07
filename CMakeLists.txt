@@ -15,11 +15,10 @@ add_executable(veris
     src/core/miner.cpp
     src/core/transaction.cpp
     src/core/utxo.cpp
-    # Phase 8 — P2P
     src/network/peer.cpp
     src/network/server.cpp
-    src/network/client.cpp   # NEW
-    src/network/node.cpp     # NEW
+    src/network/client.cpp
+    src/network/node.cpp
 )
 
 target_include_directories(veris PRIVATE
@@ -33,7 +32,6 @@ target_link_libraries(veris PRIVATE
     Boost::system
 )
 
-# ── Windows: Winsock (required by Boost.Asio) ─────────────────────────────
 if(WIN32)
     target_link_libraries(veris PRIVATE ws2_32 mswsock)
 endif()
