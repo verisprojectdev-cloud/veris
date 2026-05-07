@@ -297,6 +297,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/network/peer.o: src/network/peer.cpp.o
+.PHONY : src/network/peer.o
+
+# target to build an object file
+src/network/peer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/peer.cpp.o
+.PHONY : src/network/peer.cpp.o
+
+src/network/peer.i: src/network/peer.cpp.i
+.PHONY : src/network/peer.i
+
+# target to preprocess a source file
+src/network/peer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/peer.cpp.i
+.PHONY : src/network/peer.cpp.i
+
+src/network/peer.s: src/network/peer.cpp.s
+.PHONY : src/network/peer.s
+
+# target to generate assembly for a file
+src/network/peer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/peer.cpp.s
+.PHONY : src/network/peer.cpp.s
+
+src/network/server.o: src/network/server.cpp.o
+.PHONY : src/network/server.o
+
+# target to build an object file
+src/network/server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/server.cpp.o
+.PHONY : src/network/server.cpp.o
+
+src/network/server.i: src/network/server.cpp.i
+.PHONY : src/network/server.i
+
+# target to preprocess a source file
+src/network/server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/server.cpp.i
+.PHONY : src/network/server.cpp.i
+
+src/network/server.s: src/network/server.cpp.s
+.PHONY : src/network/server.s
+
+# target to generate assembly for a file
+src/network/server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/server.cpp.s
+.PHONY : src/network/server.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -327,6 +375,12 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/network/peer.o"
+	@echo "... src/network/peer.i"
+	@echo "... src/network/peer.s"
+	@echo "... src/network/server.o"
+	@echo "... src/network/server.i"
+	@echo "... src/network/server.s"
 .PHONY : help
 
 

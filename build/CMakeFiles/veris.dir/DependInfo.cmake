@@ -15,6 +15,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/veris/veris/src/core/utxo.cpp" "CMakeFiles/veris.dir/src/core/utxo.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/utxo.cpp.o.d"
   "/home/veris/veris/src/crypto/hash.cpp" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o" "gcc" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
   "/home/veris/veris/src/main.cpp" "CMakeFiles/veris.dir/src/main.cpp.o" "gcc" "CMakeFiles/veris.dir/src/main.cpp.o.d"
+  "/home/veris/veris/src/network/peer.cpp" "CMakeFiles/veris.dir/src/network/peer.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/peer.cpp.o.d"
+  "/home/veris/veris/src/network/server.cpp" "CMakeFiles/veris.dir/src/network/server.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/server.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

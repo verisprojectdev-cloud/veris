@@ -1,147 +1,76 @@
-// Veris Network (VRS)
-// main.cpp — Phase 6: Tamper Detection
-// Four attacks. Four automatic catches. Zero human referees.
-
 #include <iostream>
-#include <cstring>
-#include "crypto/hash.h"
-#include "core/blockchain.h"
+#include <sstream>
+#include <string>
+#include <thread>
 
-// Print attack header
-void attack(int n, const std::string& desc) {
-    std::cout << "\n══════════════════════════════════════════\n";
-    std::cout << "  ATTACK " << n << ": " << desc << "\n";
-    std::cout << "══════════════════════════════════════════\n";
-}
+#include "network/node.h"
 
-// Print result
-void result(bool caught) {
-    if (caught)
-        std::cout << "→ Result : ✓ ATTACK CAUGHT — chain rejected\n";
-    else
-        std::cout << "→ Result : ✗ ATTACK SLIPPED THROUGH — BUG!\n";
-}
+using namespace veris::net;
 
-int main() {
-    std::cout << "==========================================\n";
-    std::cout << "  VERIS NETWORK — Phase 6: Tamper Test   \n";
-    std::cout << "==========================================\n";
+// ── CLI — runs on a background thread ────────────────────────────────────
+// Posts all network commands to io_context via Node::connectTo/broadcast
+// so sockets are always touched on one thread (no data races)
+void cliLoop(Node& node) {
+    std::string line;
 
-    // ── Build a clean honest chain first ─────────────────
-    std::cout << "\nBuilding honest 3-block chain...\n";
-    Blockchain chain("VERIS_FOUNDER");
-    chain.addBlock("MINER_NIGERIA_2");
-    chain.addBlock("MINER_ABUJA_3");
+    std::cout << "┌─────────────────────────────────────────────┐\n";
+    std::cout << "│  VERIS CLI                                  │\n";
+    std::cout << "│  connect <ip> <port>  — dial a peer         │\n";
+    std::cout << "│  peers                — list connections     │\n";
+    std::cout << "│  ping                 — ping all peers       │\n";
+    std::cout << "│  quit                 — shutdown node        │\n";
+    std::cout << "└─────────────────────────────────────────────┘\n\n";
 
-    std::cout << "\nHonest chain validation:\n";
-    bool honest = chain.isValid();
-    std::cout << (honest ? "✓ Honest chain VALID — baseline confirmed\n"
-                         : "✗ Honest chain failed — abort\n");
-    if (!honest) return 1;
+    while (std::getline(std::cin, line)) {
+        if (line.empty()) continue;
 
-    // ══════════════════════════════════════════════════════
-    // ATTACK 1: Corrupt the stored block hash directly
-    // A dishonest node swaps out Block 1's hash for a fake
-    // ══════════════════════════════════════════════════════
-    attack(1, "Corrupt Block 1 stored hash");
-    std::cout << "→ Action  : Replacing Block 1 hash with all-zeros\n";
+        std::istringstream iss(line);
+        std::string cmd;
+        iss >> cmd;
 
-    Hash256 real_hash = chain.blockAt(1).hash;  // save original
-    chain.blockAt(1).hash.fill(0x00);           // corrupt it
+        if (cmd == "connect") {
+            std::string host;
+            uint16_t    port = Node::DEFAULT_PORT;
+            iss >> host >> port;
+            if (host.empty()) {
+                std::cout << "Usage: connect <ip> <port>\n";
+            } else {
+                node.connectTo(host, port);
+            }
 
-    std::cout << "→ Checking: Does hash recompute to stored value?\n";
-    bool caught1 = !chain.isValid();
-    result(caught1);
+        } else if (cmd == "peers") {
+            node.printPeers();
 
-    chain.blockAt(1).hash = real_hash;          // restore for next test
+        } else if (cmd == "ping") {
+            std::cout << "[CLI] Pinging " << node.peerCount() << " peer(s)...\n";
+            node.broadcast(Message::makePing());
 
-    // ══════════════════════════════════════════════════════
-    // ATTACK 2: Break the chain link
-    // Attacker rewrites Block 0 but forgets to update Block 1
-    // ══════════════════════════════════════════════════════
-    attack(2, "Break chain linkage between Block 0 and Block 1");
-    std::cout << "→ Action  : Corrupting Block 1's prev_hash\n";
+        } else if (cmd == "quit" || cmd == "exit") {
+            node.stop();
+            break;
 
-    uint8_t real_prev[32];
-    memcpy(real_prev, chain.blockAt(1).header.prev_hash, 32);
-    memset(chain.blockAt(1).header.prev_hash, 0xAB, 32); // corrupt
-
-    std::cout << "→ Checking: Does Block 1 prev_hash match Block 0 hash?\n";
-    bool caught2 = !chain.isValid();
-    result(caught2);
-
-    memcpy(chain.blockAt(1).header.prev_hash, real_prev, 32); // restore
-
-    // ══════════════════════════════════════════════════════
-    // ATTACK 3: Inflate the block reward — print extra VRS
-    // Miner edits their coinbase to pay themselves 1,000 VRS
-    // ══════════════════════════════════════════════════════
-    attack(3, "Inflate Block 2 coinbase reward (20 VRS → 1,000 VRS)");
-    std::cout << "→ Action  : Changing Block 2 reward to 1,000 VRS\n";
-
-    int64_t real_reward = chain.blockAt(2).coinbase.outputs[0].value;
-    chain.blockAt(2).coinbase.outputs[0].value = 1000LL * COIN; // cheat!
-
-    std::cout << "→ Checking: Does total supply match UTXO set?\n";
-    bool caught3 = !chain.isValid();
-    result(caught3);
-
-    chain.blockAt(2).coinbase.outputs[0].value = real_reward;   // restore
-
-    // ══════════════════════════════════════════════════════
-    // ATTACK 4: Submit block with invalid Proof of Work
-    // Attacker changes nonce so hash no longer meets target,
-    // then updates stored hash to match — but PoW check fails
-    // ══════════════════════════════════════════════════════
-    attack(4, "Invalid Proof of Work — fake nonce submission");
-    std::cout << "→ Action  : Setting Block 1 nonce to 0, updating stored hash\n";
-
-    uint32_t real_nonce  = chain.blockAt(1).header.nonce;
-    Hash256  real_hash1  = chain.blockAt(1).hash;
-
-    chain.blockAt(1).header.nonce = 0;                          // bad nonce
-    chain.blockAt(1).hash = hashBlockHeader(               // recalculate hash
-                                chain.blockAt(1).header);       // (won't meet target)
-
-    std::cout << "→ Checking: Does block hash meet difficulty target?\n";
-    bool caught4 = !chain.isValid();
-    result(caught4);
-
-    chain.blockAt(1).header.nonce = real_nonce;                 // restore
-    chain.blockAt(1).hash         = real_hash1;
-
-    // ══════════════════════════════════════════════════════
-    // FINAL: Confirm honest chain still valid after all attacks
-    // ══════════════════════════════════════════════════════
-    std::cout << "\n══════════════════════════════════════════\n";
-    std::cout << "  FINAL: Honest chain after all attacks\n";
-    std::cout << "══════════════════════════════════════════\n";
-    bool final_valid = chain.isValid();
-
-    std::cout << "\n==========================================\n";
-    std::cout << "TAMPER DETECTION RESULTS\n";
-    std::cout << "─────────────────────────────────────────\n";
-    std::cout << "Attack 1 — Corrupt hash      : "
-              << (caught1 ? "✓ CAUGHT" : "✗ MISSED") << "\n";
-    std::cout << "Attack 2 — Break chain link  : "
-              << (caught2 ? "✓ CAUGHT" : "✗ MISSED") << "\n";
-    std::cout << "Attack 3 — Inflate supply    : "
-              << (caught3 ? "✓ CAUGHT" : "✗ MISSED") << "\n";
-    std::cout << "Attack 4 — Fake PoW          : "
-              << (caught4 ? "✓ CAUGHT" : "✗ MISSED") << "\n";
-    std::cout << "Honest chain intact          : "
-              << (final_valid ? "✓ YES" : "✗ NO") << "\n";
-    std::cout << "─────────────────────────────────────────\n";
-
-    bool all_caught = caught1 && caught2 && caught3 && caught4 && final_valid;
-    if (all_caught) {
-        std::cout << "✓ ALL ATTACKS CAUGHT\n";
-        std::cout << "✓ CODE IS LAW — PROTOCOL ENFORCES TRUTH\n";
-    } else {
-        std::cout << "✗ VULNERABILITY DETECTED — REVIEW REQUIRED\n";
+        } else {
+            std::cout << "Unknown command: '" << cmd << "'\n";
+        }
     }
-    std::cout << "==========================================\n\n";
-    std::cout << "Phase 6 complete.\n\n";
+}
 
-    return all_caught ? 0 : 1;
+int main(int argc, char* argv[]) {
+    // ./build/veris          → port 8344 (default)
+    // ./build/veris 8345     → port 8345 (for second node on same machine)
+    uint16_t port = (argc > 1)
+                  ? static_cast<uint16_t>(std::stoi(argv[1]))
+                  : Node::DEFAULT_PORT;
+
+    std::cout << "VERIS NETWORK (VRS) — Phase 8: P2P Complete\n";
+    std::cout << "=============================================\n";
+
+    Node node(port);
+
+    // CLI on background thread — node.start() blocks main thread on io_.run()
+    std::thread cli([&node]() { cliLoop(node); });
+    cli.detach();
+
+    node.start(); // <-- blocks here until stop() is called
+    return 0;
 }

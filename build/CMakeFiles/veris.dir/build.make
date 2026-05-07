@@ -111,24 +111,10 @@ CMakeFiles/veris.dir/src/core/block.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/core/block.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/core/block.cpp -o CMakeFiles/veris.dir/src/core/block.cpp.s
 
-CMakeFiles/veris.dir/src/core/miner.cpp.o: CMakeFiles/veris.dir/flags.make
-CMakeFiles/veris.dir/src/core/miner.cpp.o: /home/veris/veris/src/core/miner.cpp
-CMakeFiles/veris.dir/src/core/miner.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/veris.dir/src/core/miner.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/core/miner.cpp.o -MF CMakeFiles/veris.dir/src/core/miner.cpp.o.d -o CMakeFiles/veris.dir/src/core/miner.cpp.o -c /home/veris/veris/src/core/miner.cpp
-
-CMakeFiles/veris.dir/src/core/miner.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/core/miner.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/core/miner.cpp > CMakeFiles/veris.dir/src/core/miner.cpp.i
-
-CMakeFiles/veris.dir/src/core/miner.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/core/miner.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/core/miner.cpp -o CMakeFiles/veris.dir/src/core/miner.cpp.s
-
 CMakeFiles/veris.dir/src/core/blockchain.cpp.o: CMakeFiles/veris.dir/flags.make
 CMakeFiles/veris.dir/src/core/blockchain.cpp.o: /home/veris/veris/src/core/blockchain.cpp
 CMakeFiles/veris.dir/src/core/blockchain.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/veris.dir/src/core/blockchain.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/veris.dir/src/core/blockchain.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/core/blockchain.cpp.o -MF CMakeFiles/veris.dir/src/core/blockchain.cpp.o.d -o CMakeFiles/veris.dir/src/core/blockchain.cpp.o -c /home/veris/veris/src/core/blockchain.cpp
 
 CMakeFiles/veris.dir/src/core/blockchain.cpp.i: cmake_force
@@ -138,6 +124,20 @@ CMakeFiles/veris.dir/src/core/blockchain.cpp.i: cmake_force
 CMakeFiles/veris.dir/src/core/blockchain.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/core/blockchain.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/core/blockchain.cpp -o CMakeFiles/veris.dir/src/core/blockchain.cpp.s
+
+CMakeFiles/veris.dir/src/core/miner.cpp.o: CMakeFiles/veris.dir/flags.make
+CMakeFiles/veris.dir/src/core/miner.cpp.o: /home/veris/veris/src/core/miner.cpp
+CMakeFiles/veris.dir/src/core/miner.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/veris.dir/src/core/miner.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/core/miner.cpp.o -MF CMakeFiles/veris.dir/src/core/miner.cpp.o.d -o CMakeFiles/veris.dir/src/core/miner.cpp.o -c /home/veris/veris/src/core/miner.cpp
+
+CMakeFiles/veris.dir/src/core/miner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/core/miner.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/core/miner.cpp > CMakeFiles/veris.dir/src/core/miner.cpp.i
+
+CMakeFiles/veris.dir/src/core/miner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/core/miner.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/core/miner.cpp -o CMakeFiles/veris.dir/src/core/miner.cpp.s
 
 CMakeFiles/veris.dir/src/core/transaction.cpp.o: CMakeFiles/veris.dir/flags.make
 CMakeFiles/veris.dir/src/core/transaction.cpp.o: /home/veris/veris/src/core/transaction.cpp
@@ -167,15 +167,45 @@ CMakeFiles/veris.dir/src/core/utxo.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/core/utxo.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/core/utxo.cpp -o CMakeFiles/veris.dir/src/core/utxo.cpp.s
 
+CMakeFiles/veris.dir/src/network/peer.cpp.o: CMakeFiles/veris.dir/flags.make
+CMakeFiles/veris.dir/src/network/peer.cpp.o: /home/veris/veris/src/network/peer.cpp
+CMakeFiles/veris.dir/src/network/peer.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/veris.dir/src/network/peer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/network/peer.cpp.o -MF CMakeFiles/veris.dir/src/network/peer.cpp.o.d -o CMakeFiles/veris.dir/src/network/peer.cpp.o -c /home/veris/veris/src/network/peer.cpp
+
+CMakeFiles/veris.dir/src/network/peer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/network/peer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/network/peer.cpp > CMakeFiles/veris.dir/src/network/peer.cpp.i
+
+CMakeFiles/veris.dir/src/network/peer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/network/peer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/network/peer.cpp -o CMakeFiles/veris.dir/src/network/peer.cpp.s
+
+CMakeFiles/veris.dir/src/network/server.cpp.o: CMakeFiles/veris.dir/flags.make
+CMakeFiles/veris.dir/src/network/server.cpp.o: /home/veris/veris/src/network/server.cpp
+CMakeFiles/veris.dir/src/network/server.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/veris.dir/src/network/server.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/network/server.cpp.o -MF CMakeFiles/veris.dir/src/network/server.cpp.o.d -o CMakeFiles/veris.dir/src/network/server.cpp.o -c /home/veris/veris/src/network/server.cpp
+
+CMakeFiles/veris.dir/src/network/server.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/network/server.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/network/server.cpp > CMakeFiles/veris.dir/src/network/server.cpp.i
+
+CMakeFiles/veris.dir/src/network/server.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/network/server.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/network/server.cpp -o CMakeFiles/veris.dir/src/network/server.cpp.s
+
 # Object files for target veris
 veris_OBJECTS = \
 "CMakeFiles/veris.dir/src/main.cpp.o" \
 "CMakeFiles/veris.dir/src/crypto/hash.cpp.o" \
 "CMakeFiles/veris.dir/src/core/block.cpp.o" \
-"CMakeFiles/veris.dir/src/core/miner.cpp.o" \
 "CMakeFiles/veris.dir/src/core/blockchain.cpp.o" \
+"CMakeFiles/veris.dir/src/core/miner.cpp.o" \
 "CMakeFiles/veris.dir/src/core/transaction.cpp.o" \
-"CMakeFiles/veris.dir/src/core/utxo.cpp.o"
+"CMakeFiles/veris.dir/src/core/utxo.cpp.o" \
+"CMakeFiles/veris.dir/src/network/peer.cpp.o" \
+"CMakeFiles/veris.dir/src/network/server.cpp.o"
 
 # External object files for target veris
 veris_EXTERNAL_OBJECTS =
@@ -183,14 +213,18 @@ veris_EXTERNAL_OBJECTS =
 veris: CMakeFiles/veris.dir/src/main.cpp.o
 veris: CMakeFiles/veris.dir/src/crypto/hash.cpp.o
 veris: CMakeFiles/veris.dir/src/core/block.cpp.o
-veris: CMakeFiles/veris.dir/src/core/miner.cpp.o
 veris: CMakeFiles/veris.dir/src/core/blockchain.cpp.o
+veris: CMakeFiles/veris.dir/src/core/miner.cpp.o
 veris: CMakeFiles/veris.dir/src/core/transaction.cpp.o
 veris: CMakeFiles/veris.dir/src/core/utxo.cpp.o
+veris: CMakeFiles/veris.dir/src/network/peer.cpp.o
+veris: CMakeFiles/veris.dir/src/network/server.cpp.o
 veris: CMakeFiles/veris.dir/build.make
+veris: /usr/lib/x86_64-linux-gnu/libssl.so
 veris: /usr/lib/x86_64-linux-gnu/libcrypto.so
+veris: /usr/lib/x86_64-linux-gnu/libboost_system.so.1.83.0
 veris: CMakeFiles/veris.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable veris"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable veris"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/veris.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
