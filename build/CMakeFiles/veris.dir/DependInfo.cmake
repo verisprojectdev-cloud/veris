@@ -14,12 +14,14 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/veris/veris/src/core/transaction.cpp" "CMakeFiles/veris.dir/src/core/transaction.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/transaction.cpp.o.d"
   "/home/veris/veris/src/core/utxo.cpp" "CMakeFiles/veris.dir/src/core/utxo.cpp.o" "gcc" "CMakeFiles/veris.dir/src/core/utxo.cpp.o.d"
   "/home/veris/veris/src/crypto/hash.cpp" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o" "gcc" "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
+  "/home/veris/veris/src/explorer/explorer.cpp" "CMakeFiles/veris.dir/src/explorer/explorer.cpp.o" "gcc" "CMakeFiles/veris.dir/src/explorer/explorer.cpp.o.d"
   "/home/veris/veris/src/main.cpp" "CMakeFiles/veris.dir/src/main.cpp.o" "gcc" "CMakeFiles/veris.dir/src/main.cpp.o.d"
   "/home/veris/veris/src/network/blockserialiser.cpp" "CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o.d"
   "/home/veris/veris/src/network/client.cpp" "CMakeFiles/veris.dir/src/network/client.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/client.cpp.o.d"
   "/home/veris/veris/src/network/node.cpp" "CMakeFiles/veris.dir/src/network/node.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/node.cpp.o.d"
   "/home/veris/veris/src/network/peer.cpp" "CMakeFiles/veris.dir/src/network/peer.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/peer.cpp.o.d"
   "/home/veris/veris/src/network/server.cpp" "CMakeFiles/veris.dir/src/network/server.cpp.o" "gcc" "CMakeFiles/veris.dir/src/network/server.cpp.o.d"
+  "/home/veris/veris/src/wallet/wallet.cpp" "CMakeFiles/veris.dir/src/wallet/wallet.cpp.o" "gcc" "CMakeFiles/veris.dir/src/wallet/wallet.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

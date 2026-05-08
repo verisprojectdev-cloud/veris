@@ -20,6 +20,8 @@ add_executable(veris
     src/network/client.cpp
     src/network/node.cpp
     src/network/blockserialiser.cpp
+    src/wallet/wallet.cpp        # Phase 10
+    src/explorer/explorer.cpp    # Phase 10
 )
 
 target_include_directories(veris PRIVATE

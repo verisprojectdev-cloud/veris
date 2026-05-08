@@ -273,6 +273,30 @@ src/crypto/hash.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/crypto/hash.cpp.s
 .PHONY : src/crypto/hash.cpp.s
 
+src/explorer/explorer.o: src/explorer/explorer.cpp.o
+.PHONY : src/explorer/explorer.o
+
+# target to build an object file
+src/explorer/explorer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/explorer/explorer.cpp.o
+.PHONY : src/explorer/explorer.cpp.o
+
+src/explorer/explorer.i: src/explorer/explorer.cpp.i
+.PHONY : src/explorer/explorer.i
+
+# target to preprocess a source file
+src/explorer/explorer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/explorer/explorer.cpp.i
+.PHONY : src/explorer/explorer.cpp.i
+
+src/explorer/explorer.s: src/explorer/explorer.cpp.s
+.PHONY : src/explorer/explorer.s
+
+# target to generate assembly for a file
+src/explorer/explorer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/explorer/explorer.cpp.s
+.PHONY : src/explorer/explorer.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -417,6 +441,30 @@ src/network/server.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/server.cpp.s
 .PHONY : src/network/server.cpp.s
 
+src/wallet/wallet.o: src/wallet/wallet.cpp.o
+.PHONY : src/wallet/wallet.o
+
+# target to build an object file
+src/wallet/wallet.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/wallet/wallet.cpp.o
+.PHONY : src/wallet/wallet.cpp.o
+
+src/wallet/wallet.i: src/wallet/wallet.cpp.i
+.PHONY : src/wallet/wallet.i
+
+# target to preprocess a source file
+src/wallet/wallet.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/wallet/wallet.cpp.i
+.PHONY : src/wallet/wallet.cpp.i
+
+src/wallet/wallet.s: src/wallet/wallet.cpp.s
+.PHONY : src/wallet/wallet.s
+
+# target to generate assembly for a file
+src/wallet/wallet.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/wallet/wallet.cpp.s
+.PHONY : src/wallet/wallet.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -444,6 +492,9 @@ help:
 	@echo "... src/crypto/hash.o"
 	@echo "... src/crypto/hash.i"
 	@echo "... src/crypto/hash.s"
+	@echo "... src/explorer/explorer.o"
+	@echo "... src/explorer/explorer.i"
+	@echo "... src/explorer/explorer.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
@@ -462,6 +513,9 @@ help:
 	@echo "... src/network/server.o"
 	@echo "... src/network/server.i"
 	@echo "... src/network/server.s"
+	@echo "... src/wallet/wallet.o"
+	@echo "... src/wallet/wallet.i"
+	@echo "... src/wallet/wallet.s"
 .PHONY : help
 
 

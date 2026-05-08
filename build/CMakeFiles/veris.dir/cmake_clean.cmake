@@ -11,6 +11,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/veris.dir/src/core/utxo.cpp.o.d"
   "CMakeFiles/veris.dir/src/crypto/hash.cpp.o"
   "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
+  "CMakeFiles/veris.dir/src/explorer/explorer.cpp.o"
+  "CMakeFiles/veris.dir/src/explorer/explorer.cpp.o.d"
   "CMakeFiles/veris.dir/src/main.cpp.o"
   "CMakeFiles/veris.dir/src/main.cpp.o.d"
   "CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o"
@@ -23,6 +25,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/veris.dir/src/network/peer.cpp.o.d"
   "CMakeFiles/veris.dir/src/network/server.cpp.o"
   "CMakeFiles/veris.dir/src/network/server.cpp.o.d"
+  "CMakeFiles/veris.dir/src/wallet/wallet.cpp.o"
+  "CMakeFiles/veris.dir/src/wallet/wallet.cpp.o.d"
   "veris"
   "veris.pdb"
 )

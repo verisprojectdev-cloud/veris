@@ -1239,4 +1239,6 @@ CMakeFiles/veris.dir/src/main.cpp.o: /home/veris/veris/src/main.cpp \
  /usr/include/boost/asio/write_at.hpp \
  /usr/include/boost/asio/impl/write_at.hpp \
  /home/veris/veris/src/network/client.h \
- /home/veris/veris/src/util/logger.h
+ /home/veris/veris/src/util/logger.h \
+ /home/veris/veris/src/wallet/wallet.h \
+ /home/veris/veris/src/explorer/explorer.h

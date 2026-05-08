@@ -237,6 +237,34 @@ CMakeFiles/veris.dir/src/network/blockserialiser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/network/blockserialiser.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/network/blockserialiser.cpp -o CMakeFiles/veris.dir/src/network/blockserialiser.cpp.s
 
+CMakeFiles/veris.dir/src/wallet/wallet.cpp.o: CMakeFiles/veris.dir/flags.make
+CMakeFiles/veris.dir/src/wallet/wallet.cpp.o: /home/veris/veris/src/wallet/wallet.cpp
+CMakeFiles/veris.dir/src/wallet/wallet.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/veris.dir/src/wallet/wallet.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/wallet/wallet.cpp.o -MF CMakeFiles/veris.dir/src/wallet/wallet.cpp.o.d -o CMakeFiles/veris.dir/src/wallet/wallet.cpp.o -c /home/veris/veris/src/wallet/wallet.cpp
+
+CMakeFiles/veris.dir/src/wallet/wallet.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/wallet/wallet.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/wallet/wallet.cpp > CMakeFiles/veris.dir/src/wallet/wallet.cpp.i
+
+CMakeFiles/veris.dir/src/wallet/wallet.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/wallet/wallet.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/wallet/wallet.cpp -o CMakeFiles/veris.dir/src/wallet/wallet.cpp.s
+
+CMakeFiles/veris.dir/src/explorer/explorer.cpp.o: CMakeFiles/veris.dir/flags.make
+CMakeFiles/veris.dir/src/explorer/explorer.cpp.o: /home/veris/veris/src/explorer/explorer.cpp
+CMakeFiles/veris.dir/src/explorer/explorer.cpp.o: CMakeFiles/veris.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/veris.dir/src/explorer/explorer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/veris.dir/src/explorer/explorer.cpp.o -MF CMakeFiles/veris.dir/src/explorer/explorer.cpp.o.d -o CMakeFiles/veris.dir/src/explorer/explorer.cpp.o -c /home/veris/veris/src/explorer/explorer.cpp
+
+CMakeFiles/veris.dir/src/explorer/explorer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/veris.dir/src/explorer/explorer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/veris/veris/src/explorer/explorer.cpp > CMakeFiles/veris.dir/src/explorer/explorer.cpp.i
+
+CMakeFiles/veris.dir/src/explorer/explorer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/veris.dir/src/explorer/explorer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/veris/veris/src/explorer/explorer.cpp -o CMakeFiles/veris.dir/src/explorer/explorer.cpp.s
+
 # Object files for target veris
 veris_OBJECTS = \
 "CMakeFiles/veris.dir/src/main.cpp.o" \
@@ -250,7 +278,9 @@ veris_OBJECTS = \
 "CMakeFiles/veris.dir/src/network/server.cpp.o" \
 "CMakeFiles/veris.dir/src/network/client.cpp.o" \
 "CMakeFiles/veris.dir/src/network/node.cpp.o" \
-"CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o"
+"CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o" \
+"CMakeFiles/veris.dir/src/wallet/wallet.cpp.o" \
+"CMakeFiles/veris.dir/src/explorer/explorer.cpp.o"
 
 # External object files for target veris
 veris_EXTERNAL_OBJECTS =
@@ -267,12 +297,14 @@ veris: CMakeFiles/veris.dir/src/network/server.cpp.o
 veris: CMakeFiles/veris.dir/src/network/client.cpp.o
 veris: CMakeFiles/veris.dir/src/network/node.cpp.o
 veris: CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o
+veris: CMakeFiles/veris.dir/src/wallet/wallet.cpp.o
+veris: CMakeFiles/veris.dir/src/explorer/explorer.cpp.o
 veris: CMakeFiles/veris.dir/build.make
 veris: /usr/lib/x86_64-linux-gnu/libssl.so
 veris: /usr/lib/x86_64-linux-gnu/libcrypto.so
 veris: /usr/lib/x86_64-linux-gnu/libboost_system.so.1.83.0
 veris: CMakeFiles/veris.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable veris"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/veris/veris/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX executable veris"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/veris.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
