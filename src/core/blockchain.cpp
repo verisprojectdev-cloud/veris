@@ -170,3 +170,80 @@ void Blockchain::printChain() const {
         std::cout << "└──\n\n";
     }
 }
+
+// ════════════════════════════════════════════════════════════════════════════
+// PHASE 9 ADDITIONS — append to the bottom of your existing blockchain.cpp
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── meetsTarget() ────────────────────────────────────────────────────────
+// ELI10: The "bits" field is a compressed version of the difficulty target.
+// This unpacks it into a 32-byte number and checks: is our hash small enough?
+// Bitcoin uses the same algorithm — our hash must be BELOW the target number.
+//
+// Compact bits format (like Bitcoin's nBits):
+//   bits = 0x1e0ffff0
+//   exponent = 0x1e = 30   (where in the 256-bit number the mantissa sits)
+//   mantissa = 0x0ffff0    (the significant digits of the target)
+
+static bool meetsTarget(const Hash256& hash, uint32_t bits) {
+    uint8_t  exp      = static_cast<uint8_t>(bits >> 24);
+    uint32_t mantissa = bits & 0x007FFFFF;
+
+    // Build 32-byte target (big-endian, most significant byte first)
+    uint8_t target[32] = {};
+    int offset = static_cast<int>(32) - static_cast<int>(exp);
+
+    if (offset >= 0 && offset + 2 < 32) {
+        target[offset    ] = static_cast<uint8_t>((mantissa >> 16) & 0xFF);
+        target[offset + 1] = static_cast<uint8_t>((mantissa >>  8) & 0xFF);
+        target[offset + 2] = static_cast<uint8_t>((mantissa      ) & 0xFF);
+    }
+
+    // Compare hash <= target, byte by byte (big-endian)
+    for (int i = 0; i < 32; i++) {
+        if (hash[i] < target[i]) return true;   // definitely below target ✅
+        if (hash[i] > target[i]) return false;  // definitely above target ❌
+    }
+    return true; // exactly equal → valid
+}
+
+// ── addNetworkBlock() ─────────────────────────────────────────────────────
+bool Blockchain::addNetworkBlock(const MinedBlock& block) {
+
+    // ── 1. Height must be exactly our next expected block ─────────────────
+    if (block.height != static_cast<uint32_t>(blocks_.size())) {
+        std::cerr << "[Blockchain] ❌ Height mismatch: expected "
+                  << blocks_.size() << ", got " << block.height << "\n";
+        return false;
+    }
+
+    // ── 2. prev_hash must link to our current chain tip ───────────────────
+    if (!blocks_.empty()) {
+        const MinedBlock& tip = blocks_.back();
+        if (std::memcmp(block.header.prev_hash, tip.hash.data(), 32) != 0) {
+            std::cerr << "[Blockchain] ❌ prev_hash mismatch — orphan block\n";
+            return false;
+        }
+    }
+
+    // ── 3. Verify the hash is correct (recompute it ourselves) ───────────
+    Hash256 computed = hashBlockHeader(block.header);
+    if (computed != block.hash) {
+        std::cerr << "[Blockchain] ❌ Hash mismatch — block data corrupted\n";
+        return false;
+    }
+
+    // ── 4. Verify PoW — hash must meet the bits difficulty target ─────────
+    if (!meetsTarget(block.hash, block.header.bits)) {
+        std::cerr << "[Blockchain] ❌ PoW insufficient — hash above target\n";
+        return false;
+    }
+
+    // ── 5. All checks passed — add to chain ──────────────────────────────
+    blocks_.push_back(block);
+
+    std::cout << "[Blockchain] ✅ Network block accepted"
+              << " | height=" << block.height
+              << " | bits=0x" << std::hex << block.header.bits << std::dec << "\n";
+    return true;
+}

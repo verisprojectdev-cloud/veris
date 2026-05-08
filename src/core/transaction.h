@@ -56,3 +56,6 @@ bool                 validateOutputs(const Transaction& tx);
 std::vector<uint8_t> serialiseTx(const Transaction& tx);
 void                 printTx(const Transaction& tx,
                               const std::string& label);
+
+    // Add this line to the "Free functions" section in transaction.h:
+Transaction deserialiseTx(const uint8_t* data, size_t len, size_t& bytesRead);

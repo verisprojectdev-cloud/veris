@@ -46,11 +46,63 @@ std::vector<uint8_t> serialiseTx(const Transaction& tx) {
     return b;
 }
 
-// ── TXID ──────────────────────────────────────────────────────
-Hash256 Transaction::txid() const {
-    auto bytes = serialiseTx(*this);
-    return sha256d(bytes.data(), bytes.size());
+// ── Deserialisation helpers ───────────────────────────────────
+// Add these near your pushU32 / pushI64 helpers
+static uint32_t readU32(const std::vector<uint8_t>& b, size_t& pos) {
+    uint32_t v = b[pos] | (b[pos+1] << 8) | (b[pos+2] << 16) | (b[pos+3] << 24);
+    pos += 4;
+    return v;
 }
+
+static int64_t readI64(const std::vector<uint8_t>& b, size_t& pos) {
+    int64_t v = 0;
+    for (int i = 0; i < 8; i++) 
+        v |= ((int64_t)b[pos+i] << (8 * i));
+    pos += 8;
+    return v;
+}
+
+static std::string readStr(const std::vector<uint8_t>& b, size_t& pos) {
+    uint8_t len = b[pos++];
+    std::string s(b.begin() + pos, b.begin() + pos + len);
+    pos += len;
+    return s;
+}
+
+// ── Deserialise ───────────────────────────────────────────────
+// Place this right after your serialiseTx function
+Transaction deserialiseTx(const std::vector<uint8_t>& b) {
+    Transaction tx;
+    size_t pos = 0;
+
+    tx.version = readU32(b, pos);
+
+    // Unpack Inputs
+    uint8_t inCount = b[pos++];
+    for (int i = 0; i < inCount; i++) {
+        TxInput in;
+        // Copy the 32-byte transaction hash
+        std::copy(b.begin() + pos, b.begin() + pos + 32, in.prev_out.tx_hash.begin());
+        pos += 32;
+        in.prev_out.index = readU32(b, pos);
+        in.script_sig = readStr(b, pos);
+        in.sequence = readU32(b, pos);
+        tx.inputs.push_back(in);
+    }
+
+    // Unpack Outputs
+    uint8_t outCount = b[pos++];
+    for (int i = 0; i < outCount; i++) {
+        TxOutput out;
+        out.value = readI64(b, pos);
+        out.script_pubkey = readStr(b, pos);
+        tx.outputs.push_back(out);
+    }
+
+    tx.locktime = readU32(b, pos);
+    return tx;
+}
+
 
 // ── Is coinbase? ──────────────────────────────────────────────
 bool Transaction::isCoinbase() const {

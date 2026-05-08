@@ -297,6 +297,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/network/blockserialiser.o: src/network/blockserialiser.cpp.o
+.PHONY : src/network/blockserialiser.o
+
+# target to build an object file
+src/network/blockserialiser.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o
+.PHONY : src/network/blockserialiser.cpp.o
+
+src/network/blockserialiser.i: src/network/blockserialiser.cpp.i
+.PHONY : src/network/blockserialiser.i
+
+# target to preprocess a source file
+src/network/blockserialiser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/blockserialiser.cpp.i
+.PHONY : src/network/blockserialiser.cpp.i
+
+src/network/blockserialiser.s: src/network/blockserialiser.cpp.s
+.PHONY : src/network/blockserialiser.s
+
+# target to generate assembly for a file
+src/network/blockserialiser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/veris.dir/build.make CMakeFiles/veris.dir/src/network/blockserialiser.cpp.s
+.PHONY : src/network/blockserialiser.cpp.s
+
 src/network/client.o: src/network/client.cpp.o
 .PHONY : src/network/client.o
 
@@ -423,6 +447,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/network/blockserialiser.o"
+	@echo "... src/network/blockserialiser.i"
+	@echo "... src/network/blockserialiser.s"
 	@echo "... src/network/client.o"
 	@echo "... src/network/client.i"
 	@echo "... src/network/client.s"

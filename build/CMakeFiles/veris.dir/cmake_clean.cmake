@@ -13,6 +13,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/veris.dir/src/crypto/hash.cpp.o.d"
   "CMakeFiles/veris.dir/src/main.cpp.o"
   "CMakeFiles/veris.dir/src/main.cpp.o.d"
+  "CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o"
+  "CMakeFiles/veris.dir/src/network/blockserialiser.cpp.o.d"
   "CMakeFiles/veris.dir/src/network/client.cpp.o"
   "CMakeFiles/veris.dir/src/network/client.cpp.o.d"
   "CMakeFiles/veris.dir/src/network/node.cpp.o"
