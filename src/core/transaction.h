@@ -26,7 +26,7 @@ struct OutPoint {
 // ── TxInput — spends an existing UTXO ────────────────────────
 struct TxInput {
     OutPoint    prev_out;    // what we are spending
-    std::string script_sig;  // unlock proof (ECDSA in Phase 6)
+    std::string script_sig;  // unlock proof
     uint32_t    sequence;    // 0xFFFFFFFF default
 };
 
@@ -54,8 +54,9 @@ Transaction          makeCoinbase(uint32_t height,
 
 bool                 validateOutputs(const Transaction& tx);
 std::vector<uint8_t> serialiseTx(const Transaction& tx);
+Transaction          deserialiseTx(const std::vector<uint8_t>& b);
+// P2P Wrapper for blockserialiser compatibility
+Transaction          deserialiseTx(const uint8_t* data, size_t len, size_t& bytesRead);
+
 void                 printTx(const Transaction& tx,
                               const std::string& label);
-
-    // Add this line to the "Free functions" section in transaction.h:
-Transaction deserialiseTx(const uint8_t* data, size_t len, size_t& bytesRead);

@@ -20,11 +20,9 @@ class Blockchain {
 public:
     explicit Blockchain(const std::string& miner_address);
 
-    // Mine next block internally (called by local miner thread)
     void addBlock(const std::string& miner_address);
-
-    // ── Phase 9: accept a validated block arriving from the network ───────
-    // Returns true if block was accepted, false if rejected
+    
+    // Naming matched to main.cpp usage
     bool addBlockFromNetwork(const MinedBlock& block);
 
     bool    isValid()      const;
@@ -37,6 +35,5 @@ public:
 private:
     std::vector<MinedBlock> blocks_;
     UTXOSet                 utxos_;
-
     MinedBlock buildNext(const std::string& miner_addr, uint32_t timestamp);
 };
