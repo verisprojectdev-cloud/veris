@@ -19,7 +19,7 @@ add_executable(veris
     src/network/server.cpp
     src/network/client.cpp
     src/network/node.cpp
-    src/network/blockserialiser.cpp   # Phase 9
+    src/network/blockserialiser.cpp
 )
 
 target_include_directories(veris PRIVATE
