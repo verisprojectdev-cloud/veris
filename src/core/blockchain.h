@@ -32,6 +32,14 @@ public:
 
     MinedBlock& blockAt(size_t i) { return blocks_.at(i); }
 
+    // ── Phase 11: Chain Persistence ───────────────────────────────────────
+    // Save every block to disk — call after each new block
+    bool saveChain(const std::string& path = "veris_chain.dat") const;
+
+    // Load chain from disk — call once on startup before mining begins
+    // Returns true if file found and loaded, false if fresh start
+    bool loadChain(const std::string& path = "veris_chain.dat");
+    
 private:
     std::vector<MinedBlock> blocks_;
     UTXOSet                 utxos_;

@@ -169,17 +169,17 @@ CMakeFiles/veris.dir/src/main.cpp.o: /home/veris/veris/src/main.cpp \
  /usr/include/c++/13/bits/sstream.tcc /usr/include/c++/13/thread \
  /usr/include/c++/13/bits/std_thread.h \
  /usr/include/c++/13/bits/unique_ptr.h \
- /usr/include/c++/13/bits/this_thread_sleep.h \
+ /usr/include/c++/13/bits/this_thread_sleep.h /usr/include/c++/13/vector \
+ /usr/include/c++/13/bits/stl_uninitialized.h \
+ /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/stl_bvector.h \
+ /usr/include/c++/13/bits/vector.tcc \
  /home/veris/veris/src/core/blockchain.h \
  /home/veris/veris/src/core/block.h /usr/include/c++/13/array \
  /usr/include/c++/13/compare /home/veris/veris/src/crypto/hash.h \
  /home/veris/veris/src/core/miner.h \
- /home/veris/veris/src/core/transaction.h /usr/include/c++/13/vector \
- /usr/include/c++/13/bits/stl_uninitialized.h \
- /usr/include/c++/13/bits/stl_vector.h \
- /usr/include/c++/13/bits/stl_bvector.h \
- /usr/include/c++/13/bits/vector.tcc /home/veris/veris/src/core/utxo.h \
- /usr/include/c++/13/unordered_map \
+ /home/veris/veris/src/core/transaction.h \
+ /home/veris/veris/src/core/utxo.h /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
  /usr/include/c++/13/bits/hashtable_policy.h \
