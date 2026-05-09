@@ -83,7 +83,7 @@ uint32_t recalibrateBits(uint32_t old_bits,
     double ratio = (double)actual_window_seconds
                  / (double)EXPECTED_WINDOW;
 
-    // Step 2: Apply Nigerian Grid clamp
+    // Step 2: Global Diff Adjustment
     if (ratio < CLAMP_MIN) ratio = CLAMP_MIN;
     if (ratio > CLAMP_MAX) ratio = CLAMP_MAX;
 

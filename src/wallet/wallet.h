@@ -6,7 +6,7 @@
 namespace veris {
 
 // One complete identity on the Veris network.
-// address   = what you share  (like a bank account number)
+// address   = The Shareable cryptographic identifier for receiving VRS tokens
 // publicKey = proves ownership without revealing secret
 // privateKey = NEVER share — signs your transactions
 struct KeyPair {
