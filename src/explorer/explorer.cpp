@@ -92,7 +92,7 @@ void Explorer::printChainStats(Blockchain& chain) {
                                  << pct << "%\n"
         << "  Block Reward   : 20 VRS  (halving every ~2.1M blocks)\n"
         << "  Target Time    : 60 seconds / block\n"
-        << "  Algorithm      : SHA-256 PoW  (Nakamoto Fair Launch)\n"
+        << "  Algorithm      : SHA-256 PoW  (Fair Launch)\n"
         << "  Network        : Veris Testnet\n\n";
 }
 
