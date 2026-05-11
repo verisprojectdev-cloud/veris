@@ -15,7 +15,7 @@
 
 using namespace veris::net;
 
-static const std::string MINER_ADDR   = "vrs-protocol-genesis-authority";
+static const std::string MINER_ADDR   = "VRSfc58620a3ea01ec3b9e33b2c91a3bcb62ea4c890";
 static const std::string CHAIN_FILE   = "veris_chain.dat";
 static const std::string WALLET_FILE  = "veris_wallet.dat";
 
